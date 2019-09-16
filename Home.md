@@ -1,0 +1,5 @@
+Welcome to the db4o-gpl wiki!
+
+[[Java Object Query]]
+
+[[C# Using Linq]]
