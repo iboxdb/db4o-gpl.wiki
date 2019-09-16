@@ -107,8 +107,10 @@ public class db4odemo {
     }
 
 }
+```
 
 **OUTPUT**
+
 ```
 run:
 Right.Right
@@ -116,5 +118,4 @@ Right.Right
 Right.Right
 Right.Right.Update
 End.
-```
 ```
