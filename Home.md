@@ -11,3 +11,5 @@ Welcome to the db4o-gpl wiki!
 [[TransparentActivationExamples]]
 
 [[Db4oUuidExample]]
+
+[[AutoIncrement]]
