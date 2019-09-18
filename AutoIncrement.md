@@ -1,5 +1,5 @@
 
-``java
+```java
 package com.db4odoc.disconnectedobj.idexamples;
 
 import com.db4o.ObjectContainer;
