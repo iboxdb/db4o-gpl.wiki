@@ -166,3 +166,5 @@ The last part is to ensure that the existing auto-increments are loaded from the
 Now it's time to use the callbacks. Every time when a new object is created, assign a new id. For this the creating-event is perfect. When commiting also make the auto increment-state persistent, to ensure that no id is used twice.
 
 Last, don't forget to index the id-field. Otherwise looks-ups will be slow.
+
+**btw, you have Internal-ID and DB4O-UUID inside**
