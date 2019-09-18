@@ -177,3 +177,37 @@ They don't share the objects loaded and stored with each other. That means you n
 Since the transactions are isolated, changes are only visible for other session containers when you've committed. Before the commit call the changes are not visible to other session containers.
 
 Note also that sessions also have their own reference cache. So when a object is already loaded, it wont be refreshed if another transaction updates the object. You explicitly need to refresh it.
+
+
+
+### Concurrency and db4o
+
+How should you deal with concurrent access to a db4o database? This chapter gives an overview and guidelines for dealing with that.
+
+#### Do Not Share an Object Containers Across Threads
+
+There are some basic rules which you should never break, otherwise strange effects due to race-condition can happen:
+
+**Never share an object-container instance across threads**, nor share the data-objects across threads. That will almost certainly create race-conditions. The reason is that when you change objects, while other threads read them, you will get inconsistent views on the state of your data model.
+
+Now how do you deal with concurrent operations? Well you need to use some kind of synchronization strategy.
+
+
+#### Use an Object Containers per Unit of Work
+
+You can avoid synchronization when you are using multiple object containers for different units of work. However you need to be aware to the isolation level db4o guarantees. See "Object Container per Unit of Work"
+
+This is often used in web applications, where you have an object container per request.
+
+#### Sharing an Object Container
+
+In a desktop/mobile application you usually want to have one consistent view on your data model. Therefore it makes sense to use the same object container in the whole application. That ensures that we always get the same objects throughout the whole application. As long as you don't load of work to different threads, everything is fine.
+
+However as soon as you start to do manipulations on the data model in different threads you need to synchronize these operations. See "Share a Object Container Across Threads"
+
+#### Isolation
+
+Isolation imposes rules which ensure that transactions do not interfere with each other even if they are executed at the same time. Read more about isolation levels on Wikipedia.
+
+db4o uses the **read committed isolation level**, on an object level. That's means db4o has a very weak isolation. It ensures that you do not see uncommitted objects of other transactions. However it does not guarantee any consistency across different objects. 
+
