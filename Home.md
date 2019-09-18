@@ -5,3 +5,5 @@ Welcome to the db4o-gpl wiki!
 [[C# Using Linq]]
 
 [[Db4oSessions]]
+
+[[Indexing]]
