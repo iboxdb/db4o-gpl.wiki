@@ -195,7 +195,7 @@ Now how do you deal with concurrent operations? Well you need to use some kind o
 
 #### Use an Object Containers per Unit of Work
 
-You can avoid synchronization when you are using multiple object containers for different units of work. However you need to be aware to the isolation level db4o guarantees. See "Object Container per Unit of Work"
+You can avoid synchronization when you are **using multiple object containers for different units of work**. However you need to be aware to the isolation level db4o guarantees. See "Object Container per Unit of Work"
 
 This is often used in web applications, where you have an object container per request.
 
