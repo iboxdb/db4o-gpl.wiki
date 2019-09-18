@@ -13,3 +13,7 @@ Welcome to the db4o-gpl wiki!
 [[Db4oUuidExample]]
 
 [[AutoIncrement]]
+
+[[WebAPP C#]]
+
+[[WebAPP Java]]
