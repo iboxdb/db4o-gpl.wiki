@@ -7,3 +7,5 @@ Welcome to the db4o-gpl wiki!
 [[Db4oSessions]]
 
 [[Indexing]]
+
+[[TransparentActivationExamples]]
