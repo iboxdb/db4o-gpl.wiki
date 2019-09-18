@@ -67,7 +67,7 @@ And you can get an object by its UUID. Note that when you get an object by its U
 
 **Java Version:**  getByUUID(Class, objectId) will automatically activate the Object.
 
-**NET Version** .
+**NET Version**  GetByUUID[Class](objectId) will automatically activate the Object.
 
 
 [https://stackoverflow.com/questions/2541789/db4o-mvc-application-architecture](https://stackoverflow.com/questions/2541789/db4o-mvc-application-architecture)
