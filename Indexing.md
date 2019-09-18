@@ -106,3 +106,69 @@ public class CheckForAndIndex {
 
 }
 ```
+
+
+```java
+package com.db4odoc.features.uniqueconstrain;
+
+import com.db4o.Db4oEmbedded;
+import com.db4o.ObjectContainer;
+import com.db4o.config.EmbeddedConfiguration;
+import com.db4o.constraints.UniqueFieldValueConstraint;
+import com.db4o.constraints.UniqueFieldValueConstraintViolationException;
+
+
+public class UniqueConstrainExample {
+
+    public static void main(String[] args) {
+        uniqueConstrainOnEmbedded();
+    }
+
+    private static void uniqueConstrainOnEmbedded() {
+        EmbeddedConfiguration config = Db4oEmbedded.newConfiguration();
+        // #example: Add the index the field and then the unique constrain
+        config.common().objectClass(UniqueId.class).objectField("id").indexed(true);
+        config.common().add(new UniqueFieldValueConstraint(UniqueId.class, "id"));
+        // #end example
+        ObjectContainer container = Db4oEmbedded.openFile(config, "database.db4o");
+        try {
+            container.store(new UniqueId(44));
+            // #example: Violating the constrain throws an exception
+            container.store(new UniqueId(42));
+            container.store(new UniqueId(42));
+            try {
+                container.commit();
+            } catch (UniqueFieldValueConstraintViolationException e) {
+                e.printStackTrace();
+            }
+            // #end example
+        } finally {
+            container.close();
+        }
+    }
+
+
+    private static class UniqueId {
+        private final int id;
+
+        private UniqueId(int id) {
+            this.id = id;
+        }
+    }
+}
+```
+
+
+#### Unique Constraints
+
+Unique constraints allow a user to define a field to be unique across all the objects of a particular class stored to db4o. This means that you cannot save an object where a previously committed object has the same field value for fields marked as unique. A Unique Constraint is checked at commit-time and a constraint violation will cause a UniqueFieldValueConstraintViolationException to be thrown. This functionality is based on Commit-Time Callbacks feature.
+
+#### How To Use Unique Constraints
+
+First you need to add an index on the field which should be unique. After that you add the UniqueFieldValueConstraint to the configuration for the unique field.
+
+After that, the unique constrain is applied. When you commit a transaction the uniqueness of the field is checked. If there's any violation, the UniqueFieldValueConstraintViolationException will be thrown.
+
+#### Client-Server
+
+In client server mode you need to configure the unique constrains on the server side.
