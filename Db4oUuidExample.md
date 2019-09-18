@@ -72,3 +72,5 @@ And you can get an object by its UUID. Note that when you get an object by its U
 
 [https://stackoverflow.com/questions/2541789/db4o-mvc-application-architecture](https://stackoverflow.com/questions/2541789/db4o-mvc-application-architecture)
 However this ids may change when you defragment the database.  The Guid's or the db4o-UUIDs can be used as ids.
+
+**just don't defragment the file**
