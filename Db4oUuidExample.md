@@ -65,9 +65,9 @@ You can get the db4o uuid from the extended object container.
 And you can get an object by its UUID. Note that when you get an object by its UUID, that it won't be activated. Therefore you have to explicitly activate the object.
 
 
-**Java Version:**  getByUUID(Class, objectId) will automatically activate the Object.
+**Java Version:  getByUUID(Class, objectId) will automatically activate the Object.**
 
-**NET Version**  GetByUUID[Class](objectId) will automatically activate the Object.
+**NET Version:  GetByUUID&lt;Class&gt;(objectId) will automatically activate the Object.**
 
 
 [https://stackoverflow.com/questions/2541789/db4o-mvc-application-architecture](https://stackoverflow.com/questions/2541789/db4o-mvc-application-architecture)
