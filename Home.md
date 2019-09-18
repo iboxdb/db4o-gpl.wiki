@@ -9,3 +9,5 @@ Welcome to the db4o-gpl wiki!
 [[Indexing]]
 
 [[TransparentActivationExamples]]
+
+[[Db4oUuidExample]]
