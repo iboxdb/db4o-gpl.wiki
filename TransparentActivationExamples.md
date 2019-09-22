@@ -123,6 +123,14 @@ public class TransparentActivationExamples {
 }
 ```
 
+```cs
+using Db4objects.Db4o.TA;
+
+var cf = Db4oEmbedded.NewConfiguration();
+cf.Common.Add(new TransparentActivationSupport());
+cf.Common.Add(new TransparentPersistenceSupport());
+using (var oc = Db4oEmbedded.OpenFile(cf,path)){}
+```
 
 #### Using Transparent Persistence
 
