@@ -1,4 +1,4 @@
-on DB4O set Index on Field, not Property.
+on DB4O set Index on **Field**, not Property.
 
 ```java
 package com.db4odoc.performance;
@@ -56,6 +56,8 @@ final List<Item> result = container.query(new Predicate<Item>() {
 //return o.getIndexedString().equals("data for " + number);
 ```
 
+#### Diagnostic
+
 ```java
 package com.db4odoc.indexing.check;
 
@@ -107,7 +109,37 @@ public class CheckForAndIndex {
 }
 ```
 
+```java
+   private static ObjectContainer openDatabase() {
+        // #example: Filter for unindexed fields
+        EmbeddedConfiguration configuration = Db4oEmbedded.newConfiguration();
+        configuration.common().diagnostic()
+                .addListener(new DiagnosticFilter(new DiagnosticToConsole(), LoadedFromClassIndex.class));
+        // #end example
+        return Db4oEmbedded.openFile(configuration, DATABASE_FILE_NAME);
+    }
 
+    // #example: A simple message filter
+    private static class DiagnosticFilter implements DiagnosticListener{
+        private final Set<Class> filterFor;
+        private final DiagnosticListener delegate;
+
+        private DiagnosticFilter(DiagnosticListener delegate,Class<? extends Diagnostic>...filterFor) {
+            this.delegate = delegate;
+            this.filterFor = new HashSet<Class>(Arrays.asList(filterFor));
+        }
+
+        public void onDiagnostic(Diagnostic diagnostic) {
+            Class<?> type = diagnostic.getClass();
+            if(filterFor.contains(type)){
+                delegate.onDiagnostic(diagnostic);
+            }
+        }
+    }
+    // #end example
+```
+
+#### Unique Index
 ```java
 package com.db4odoc.features.uniqueconstrain;
 
@@ -172,3 +204,31 @@ After that, the unique constrain is applied. When you commit a transaction the u
 #### Client-Server
 
 In client server mode you need to configure the unique constrains on the server side.
+
+
+#### Messages-Types
+
+Every diagnostic message is represented by it's own type. You can filter the messages by checking for certain instances. Take a look how you can filter for certain messages.
+
+MissingClass: Notifies you that a class couldn't be found. You should add that class in order to avoid problems. If you've renamed the class, you should rename it in the database or add an alias.
+
+DefragmentRecommendation: Notifies you that you should consider to defragment the database.
+
+**LoadedFromClassIndex**: Notifies you that db4o couldn't use a field-index to perform a query. This means that the query runs extremely slow on larger data sets. Consider adding a field-index.
+
+DescendIntoTranslator: Means that you a query couldn't be optimized, because the query touches a class with a translator. Therefore the query runs slow. You should consider working without a translator or changing the query.
+
+ClassHasNoFields: You stored a class which has no fields. Even when the class has no fields it need to maintain its class index and needs to be stored. So it adds overhead for storing 'empty' objects. You should consider removing the empty class.
+
+DeletionFailed: db4o failed to delete a object from the database.
+
+UpdateDepthGreaterOne: You have configured a update depth greater one. A large update depth slows down updates significantly. Consider reducing the update-depth and use another strategies to update objects correctly, like transparent persistence.
+
+NativeQueryNotOptimized: A native query couldn't be optimized. An unoptimized query runs significantly slower than a optimized query. Consider to simplify you're query.
+
+NativeQueryOptimizerNotLoaded: Couldn't load the native query optimizer. Ensure that all required are added to your application.
+
+NotTransparentActivationEnabled: Notifies you when a class doesn't support transparent activation. Such object need to be fully activated and slow down the activation process.
+
+ObjectFieldDoesNotExist: A query uses a object-field which doesn't exist. Check you're queries to use only exising fields.
+
