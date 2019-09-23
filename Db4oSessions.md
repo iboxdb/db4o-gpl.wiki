@@ -211,3 +211,4 @@ Isolation imposes rules which ensure that transactions do not interfere with eac
 
 db4o uses the **read committed isolation level**, on an object level. That's means db4o has a very weak isolation. It ensures that you do not see uncommitted objects of other transactions. However it does not guarantee any consistency across different objects. 
 
+**most traditional SQL database used Read-Commited as Default implementation, and use Optimistic-Read with version field, Cache-Result or Big-Lock to achieve other isolation levels.**
