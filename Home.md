@@ -4,6 +4,8 @@ Welcome to the db4o-gpl wiki!
 
 [[C# Using Linq]]
 
+[[Java11 Lambda Index]]
+
 [[Db4oSessions]]
 
 [[Indexing]]
